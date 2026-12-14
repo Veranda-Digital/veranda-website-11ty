@@ -8,44 +8,6 @@ function isElementInOrPastViewport(el) {
     return rect.top >= (window.innerHeight || document.documentElement.clientHeight);
 }
 
-// Mobile Menu Toggle
-document.getElementById('menuToggle').addEventListener('click', function (event) {
-    const menu = document.getElementById('mobileMenu');
-    const hamburger = document.getElementById('hamburger');
-
-    // Toggle the menu visibility
-    menu.classList.toggle('hidden');
-
-    // Animate the hamburger into an X
-    if (!menu.classList.contains('hidden')) {
-        hamburger.children[0].style.transform = 'rotate(45deg) translateY(4px) translateX(4px)';
-        hamburger.children[1].style.opacity = '0';
-        hamburger.children[2].style.transform = 'rotate(-45deg) translateY(-4px) translateX(4px)';
-
-        // Add event listener to close when clicking outside
-        document.addEventListener('click', closeMenuOnOutsideClick);
-    } else {
-        resetHamburger();
-    }
-
-    // Prevent the click from propagating to the document
-    event.stopPropagation();
-
-    function closeMenuOnOutsideClick(e) {
-        if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
-            menu.classList.add('hidden');
-            resetHamburger();
-            document.removeEventListener('click', closeMenuOnOutsideClick);
-        }
-    }
-
-    function resetHamburger() {
-        hamburger.children[0].style.transform = '';
-        hamburger.children[1].style.opacity = '';
-        hamburger.children[2].style.transform = '';
-    }
-});
-
 // Make active page white in nav menu
 document.addEventListener('DOMContentLoaded', function () {
     var currentPath = window.location.pathname;
@@ -60,87 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
             link.classList.add('active-link');
         }
     });
-});
-
-// News index type filter
-document.addEventListener('DOMContentLoaded', function () {
-    var filterRoot = document.getElementById('newsTypeFilter');
-    var filterBtn = document.getElementById('newsTypeFilterBtn');
-    var filterMenu = document.getElementById('newsTypeFilterMenu');
-    var filterLabel = document.getElementById('newsTypeFilterLabel');
-    var filterChevron = document.getElementById('newsTypeFilterChevron');
-    var grid = document.getElementById('newsGrid');
-
-    if (!filterRoot || !filterBtn || !filterMenu || !grid) return;
-
-    var options = filterMenu.querySelectorAll('.news-type-option');
-
-    function closeFilterMenu() {
-        filterMenu.classList.add('hidden');
-        filterBtn.setAttribute('aria-expanded', 'false');
-        if (filterChevron) filterChevron.classList.remove('rotate-180');
-    }
-
-    function openFilterMenu() {
-        filterMenu.classList.remove('hidden');
-        filterBtn.setAttribute('aria-expanded', 'true');
-        if (filterChevron) filterChevron.classList.add('rotate-180');
-    }
-
-    function applyNewsFilter(selected) {
-        options.forEach(function (option) {
-            var isSelected = option.dataset.value === selected;
-            option.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-            option.classList.toggle('text-white', isSelected);
-            option.classList.toggle('text-slate', !isSelected);
-            if (isSelected) {
-                filterLabel.textContent = option.textContent.trim();
-            }
-        });
-
-        grid.querySelectorAll('.news-card').forEach(function (card) {
-            var show = selected === 'all' || card.dataset.newsType === selected;
-            card.classList.toggle('hidden', !show);
-            card.classList.remove('aos-animate');
-        });
-
-        requestAnimationFrame(function () {
-            if (typeof AOS !== 'undefined') {
-                AOS.refreshHard();
-            }
-        });
-    }
-
-    filterBtn.addEventListener('click', function (event) {
-        event.stopPropagation();
-        if (filterMenu.classList.contains('hidden')) {
-            openFilterMenu();
-        } else {
-            closeFilterMenu();
-        }
-    });
-
-    options.forEach(function (option) {
-        option.addEventListener('click', function (event) {
-            event.stopPropagation();
-            applyNewsFilter(option.dataset.value);
-            closeFilterMenu();
-        });
-    });
-
-    document.addEventListener('click', function (event) {
-        if (!filterRoot.contains(event.target)) {
-            closeFilterMenu();
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            closeFilterMenu();
-        }
-    });
-
-    applyNewsFilter('all');
 });
 
 //Scripts ONLY for the homepage
