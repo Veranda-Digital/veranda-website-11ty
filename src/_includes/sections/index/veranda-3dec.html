@@ -1,0 +1,60 @@
+<div class="bg-white text-slate">
+    <section id="veranda-scrub" class="veranda-scrub">
+        <div class="veranda-scrub__sticky">
+            <div class="veranda-scrub__header w-[86vw] max-w-7xl text-center">
+                <h2 class="font-sans text-base font-bold leading-[1.5] tracking-tight text-salmon ztablet:pb-1 ztablet:text-lg ztablet:leading-[1]">
+                    Interactive 3D Tour
+                </h2>
+                <h3 class="font-sansmd text-lg font-bold leading-[1.2] tracking-tight text-slate ztablet:text-lgr">
+                    Explore Veranda Up Close
+                </h3>
+                <p class="mx-auto mt-1.5 max-w-xl text-base text-slate text-opacity-70 ztablet:text-med">
+                    Scroll through to inspect the design, insulation, and smart lock from every angle.
+                </p>
+            </div>
+
+            <div class="veranda-scrub__stage">
+                <iframe
+                    id="veranda-frame"
+                    class="veranda-scrub__frame"
+                    data-src="https://www.viverse.com/8umCZFp?full3d=&transparent"
+                    title="Veranda"
+                    loading="lazy"
+                    allow="fullscreen; autoplay; xr-spatial-tracking"
+                    allowfullscreen
+                ></iframe>
+                <a class="veranda-viverse-badge" href="https://www.viverse.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="/assets/viverse-logo.png" alt="" />
+                    Powered by VIVERSE
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="/js/veranda-host.js"></script>
+<script>
+    (function () {
+        var track = document.querySelector('#veranda-scrub');
+        var iframe = document.querySelector('#veranda-frame');
+
+        VerandaHost.attach({
+            track: track,
+            iframe: iframe,
+        });
+
+        function loadThreeDec() {
+            if (!iframe || iframe.getAttribute('src')) return;
+            var src = iframe.getAttribute('data-src');
+            if (src) iframe.setAttribute('src', src);
+        }
+
+        if (document.readyState === 'complete') {
+            setTimeout(loadThreeDec, 0);
+        } else {
+            window.addEventListener('load', function () {
+                setTimeout(loadThreeDec, 0);
+            });
+        }
+    })();
+</script>
