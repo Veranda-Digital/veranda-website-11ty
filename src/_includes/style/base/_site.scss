@@ -314,6 +314,17 @@ html.skip-preloader #preloader {
     box-shadow: 0 24px 60px -20px rgba(28, 81, 65, 0.18), 0 8px 24px -12px rgba(35, 37, 44, 0.1);
 }
 
+@media (max-width: 767px) {
+    .veranda-scrub__stage {
+        width: 94vw;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        max-height: 62vh;
+        max-height: 62dvh;
+        border-radius: 1rem;
+    }
+}
+
 .veranda-scrub__frame {
     display: block;
     width: 100%;
